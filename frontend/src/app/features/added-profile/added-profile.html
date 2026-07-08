@@ -1,0 +1,7 @@
+<app-page-header title="Added Profile" subtitle="Supplementary documents and profile items.">
+  <button type="button" class="rounded-md bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700">
+    Upload Document
+  </button>
+</app-page-header>
+
+<app-data-table [columns]="columns" [rows]="items" emptyMessage="No additional profile items yet." />

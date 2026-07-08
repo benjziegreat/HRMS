@@ -1,0 +1,7 @@
+<app-page-header title="Official Travel" subtitle="Business travel requests and approvals.">
+  <button type="button" class="rounded-md bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700">
+    File Travel Request
+  </button>
+</app-page-header>
+
+<app-data-table [columns]="columns" [rows]="travels" emptyMessage="No travel requests yet." />

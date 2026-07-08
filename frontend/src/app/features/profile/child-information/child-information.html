@@ -1,0 +1,7 @@
+<app-page-header title="Child Information" subtitle="Dependents on record.">
+  <button type="button" class="rounded-md bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700">
+    Add Child
+  </button>
+</app-page-header>
+
+<app-data-table [columns]="columns" [rows]="children" emptyMessage="No child records yet." />

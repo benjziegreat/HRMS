@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm -v)",
+      "Bash(ng version *)",
+      "Bash(where mysql *)",
+      "Read(//c/AppServ//**)",
+      "Read(//c/AppServ/www/**)",
+      "Bash(/c/AppServ/php*/php.exe -v)",
+      "Read(//c/AppServ/**)",
+      "Bash(\"/c/AppServ/php7/php.exe\" -v)",
+      "Bash(grep -n -i \"Alias\\\\|VirtualHost\" /c/AppServ/Apache24/conf/httpd.conf 2>/dev/null | head -30; echo \"---vhosts file---\"; find /c/AppServ/Apache24/conf -iname \"*vhost*\" 2>&1)",
+      "Read(//c/AppServ/Apache24/conf/**)",
+      "Bash(\"/c/AppServ/MySQL/bin/mysql.exe\" -u root -proot -e \"SELECT 1;\")",
+      "Bash(\"/c/AppServ/MySQL/bin/mysql.exe\" -u root -e \"SELECT 1;\")",
+      "Bash(\"/c/AppServ/MySQL/bin/mysql.exe\" -uroot -proot -e \"SELECT VERSION\\(\\);\")",
+      "Bash(\"/c/AppServ/MySQL/bin/mysql.exe\" -uroot -pcjcpmssystem -e \"SELECT VERSION\\(\\);\")",
+      "Bash(\"/c/AppServ/MySQL/bin/mysql.exe\" -uroot -pcjcpmssystem)",
+      "Bash(\"/c/AppServ/MySQL/bin/mysql.exe\" -uroot -pcjcpmssystem -e \"DROP DATABASE IF EXISTS HRMS1;\")",
+      "Bash(\"/c/AppServ/MySQL/bin/mysql.exe\" -uroot -pcjcpmssystem -e \"USE HRMS1; SHOW TABLES; SELECT employee_id, employee_no, username, role, first_name, last_name FROM employees;\")",
+      "Bash(npx --yes @angular/cli@21 new frontend --style=css --routing=true --ssr=false --skip-git --package-manager=npm)",
+      "Bash(npm install *)",
+      "Bash(npx ng *)"
+    ]
+  }
+}

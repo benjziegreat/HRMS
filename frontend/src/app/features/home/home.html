@@ -1,0 +1,13 @@
+<app-page-header title="Welcome back, {{ currentUser()?.firstName }}" subtitle="Here's what's happening with your employment today." />
+
+<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-6">
+  <app-stat-card label="Leave Credits" value="12.5" icon="clock" />
+  <app-stat-card label="Pending Requests" value="2" icon="tool" iconBg="bg-amber-100 text-amber-700" />
+  <app-stat-card label="This Month's Hours" value="168" icon="briefcase" iconBg="bg-blue-100 text-blue-700" />
+  <app-stat-card label="Net Pay (Last Cycle)" value="₱24,580" icon="wallet" iconBg="bg-green-100 text-green-700" />
+</div>
+
+<div>
+  <h2 class="mb-3 text-sm font-semibold text-gray-600">Recent Activity</h2>
+  <app-data-table [columns]="activityColumns" [rows]="recentActivity" />
+</div>

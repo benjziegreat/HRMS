@@ -1,0 +1,91 @@
+<app-page-header title="Basic Information" subtitle="Your personal profile on record.">
+  @if (profile() && !loading()) {
+    <button
+      type="button"
+      (click)="save()"
+      [disabled]="saving()"
+      class="rounded-md bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700 disabled:opacity-60"
+    >
+      {{ saving() ? 'Saving…' : 'Save Changes' }}
+    </button>
+  }
+</app-page-header>
+
+@if (saved()) {
+  <div class="mb-4 rounded-md bg-green-50 px-4 py-2.5 text-sm text-green-700 border border-green-200">
+    Profile updated successfully.
+  </div>
+}
+
+@if (loading()) {
+  <div class="rounded-xl border border-gray-200 bg-white p-10 text-center text-gray-400 shadow-sm">Loading profile…</div>
+} @else if (!profile()) {
+  <div class="rounded-xl border border-gray-200 bg-white p-10 text-center text-gray-400 shadow-sm">
+    Unable to load profile. Make sure the API backend is running.
+  </div>
+} @else {
+  <div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Employee No.</label>
+        <input [ngModel]="profile()!.employeeNo" disabled class="w-full rounded-md border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-500" />
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">First Name</label>
+        <input [(ngModel)]="profile()!.firstName" class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500" />
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Middle Name</label>
+        <input [(ngModel)]="profile()!.middleName" class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500" />
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Last Name</label>
+        <input [(ngModel)]="profile()!.lastName" class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500" />
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Suffix</label>
+        <input [(ngModel)]="profile()!.suffix" class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500" />
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Birth Date</label>
+        <input type="date" [(ngModel)]="profile()!.birthDate" class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500" />
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Birth Place</label>
+        <input [(ngModel)]="profile()!.birthPlace" class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500" />
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Gender</label>
+        <select [(ngModel)]="profile()!.gender" class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500">
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Civil Status</label>
+        <select [(ngModel)]="profile()!.civilStatus" class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500">
+          <option value="single">Single</option>
+          <option value="married">Married</option>
+          <option value="widowed">Widowed</option>
+          <option value="separated">Separated</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Citizenship</label>
+        <input [(ngModel)]="profile()!.citizenship" class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500" />
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Religion</label>
+        <input [(ngModel)]="profile()!.religion" class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500" />
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Department</label>
+        <input [ngModel]="profile()!.department" disabled class="w-full rounded-md border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-500" />
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Position</label>
+        <input [ngModel]="profile()!.position" disabled class="w-full rounded-md border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-500" />
+      </div>
+    </div>
+  </div>
+}

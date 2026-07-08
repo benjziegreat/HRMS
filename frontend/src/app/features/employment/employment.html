@@ -1,0 +1,46 @@
+<app-page-header title="Employment" subtitle="Your current employment record." />
+
+<div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+  <dl class="grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
+    <div>
+      <dt class="text-sm text-gray-500">Employment Type</dt>
+      <dd class="mt-1 text-sm font-medium text-gray-800">{{ employment.employmentType }}</dd>
+    </div>
+    <div>
+      <dt class="text-sm text-gray-500">Date Hired</dt>
+      <dd class="mt-1 text-sm font-medium text-gray-800">{{ employment.dateHired }}</dd>
+    </div>
+    <div>
+      <dt class="text-sm text-gray-500">Regularization Date</dt>
+      <dd class="mt-1 text-sm font-medium text-gray-800">{{ employment.regularizationDate }}</dd>
+    </div>
+    <div>
+      <dt class="text-sm text-gray-500">Status</dt>
+      <dd class="mt-1"><app-status-badge [status]="employment.employmentStatus" /></dd>
+    </div>
+    <div>
+      <dt class="text-sm text-gray-500">Division</dt>
+      <dd class="mt-1 text-sm font-medium text-gray-800">{{ employment.division }}</dd>
+    </div>
+    <div>
+      <dt class="text-sm text-gray-500">Unit</dt>
+      <dd class="mt-1 text-sm font-medium text-gray-800">{{ employment.unit }}</dd>
+    </div>
+    <div>
+      <dt class="text-sm text-gray-500">Position</dt>
+      <dd class="mt-1 text-sm font-medium text-gray-800">{{ employment.position }}</dd>
+    </div>
+    <div>
+      <dt class="text-sm text-gray-500">Salary Grade</dt>
+      <dd class="mt-1 text-sm font-medium text-gray-800">{{ employment.salaryGrade }}</dd>
+    </div>
+    <div>
+      <dt class="text-sm text-gray-500">Basic Salary</dt>
+      <dd class="mt-1 text-sm font-medium text-gray-800">{{ employment.basicSalary }}</dd>
+    </div>
+    <div>
+      <dt class="text-sm text-gray-500">Immediate Supervisor</dt>
+      <dd class="mt-1 text-sm font-medium text-gray-800">{{ employment.immediateSupervisor }}</dd>
+    </div>
+  </dl>
+</div>

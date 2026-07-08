@@ -1,0 +1,17 @@
+<app-page-header title="Contacts and Address" subtitle="How to reach you, and where you live.">
+  <button type="button" class="rounded-md bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700">
+    Add Entry
+  </button>
+</app-page-header>
+
+<div class="space-y-8">
+  <div>
+    <h2 class="mb-3 text-sm font-semibold text-gray-600">Contact Details</h2>
+    <app-data-table [columns]="contactColumns" [rows]="contacts" />
+  </div>
+
+  <div>
+    <h2 class="mb-3 text-sm font-semibold text-gray-600">Addresses</h2>
+    <app-data-table [columns]="addressColumns" [rows]="addresses" />
+  </div>
+</div>

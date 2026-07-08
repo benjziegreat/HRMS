@@ -1,0 +1,95 @@
+<div class="flex h-screen overflow-hidden bg-gray-50">
+  <!-- Sidebar -->
+  <aside
+    class="flex flex-col bg-sidebar-900 text-gray-300 transition-all duration-200 shrink-0"
+    [class.w-64]="sidebarOpen()"
+    [class.w-0]="!sidebarOpen()"
+    [class.overflow-hidden]="!sidebarOpen()"
+  >
+    <div class="flex items-center gap-2 h-16 px-5 border-b border-sidebar-700 shrink-0">
+      <div class="flex h-8 w-8 items-center justify-center rounded-md bg-brand-600 text-white font-bold">H</div>
+      <span class="text-white font-semibold tracking-wide whitespace-nowrap">HRMS1</span>
+    </div>
+
+    <nav class="flex-1 overflow-y-auto py-3 px-2 space-y-1">
+      @for (item of menuItems; track item.label) {
+        @if (!item.children) {
+          <a
+            [routerLink]="item.route"
+            routerLinkActive="bg-sidebar-800 text-white"
+            class="flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium hover:bg-sidebar-800 hover:text-white transition-colors"
+          >
+            <app-icon [name]="item.icon ?? 'home'" [size]="18" />
+            <span class="whitespace-nowrap">{{ item.label }}</span>
+          </a>
+        } @else {
+          <div>
+            <button
+              type="button"
+              (click)="toggleGroup(item.label)"
+              class="flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium hover:bg-sidebar-800 hover:text-white transition-colors"
+            >
+              <app-icon [name]="item.icon ?? 'home'" [size]="18" />
+              <span class="flex-1 text-left whitespace-nowrap">{{ item.label }}</span>
+              <span class="transition-transform" [class.rotate-180]="isGroupExpanded(item.label)">
+                <app-icon name="chevron-down" [size]="14" />
+              </span>
+            </button>
+            @if (isGroupExpanded(item.label)) {
+              <div class="mt-1 ml-4 space-y-0.5 border-l border-sidebar-700 pl-3">
+                @for (child of item.children; track child.label) {
+                  <a
+                    [routerLink]="child.route"
+                    routerLinkActive="bg-sidebar-800 text-white"
+                    class="block rounded-md px-3 py-2 text-sm hover:bg-sidebar-800 hover:text-white transition-colors whitespace-nowrap"
+                  >
+                    {{ child.label }}
+                  </a>
+                }
+              </div>
+            }
+          </div>
+        }
+      }
+    </nav>
+  </aside>
+
+  <!-- Main column -->
+  <div class="flex flex-1 flex-col min-w-0">
+    <!-- Topbar -->
+    <header class="flex h-16 items-center justify-between border-b border-gray-200 bg-white px-4 shrink-0">
+      <button
+        type="button"
+        (click)="toggleSidebar()"
+        class="rounded-md p-2 text-gray-500 hover:bg-gray-100 hover:text-gray-700"
+      >
+        <app-icon name="menu" [size]="20" />
+      </button>
+
+      <div class="flex items-center gap-4">
+        <div class="text-right leading-tight">
+          <p class="text-sm font-semibold text-gray-800">
+            {{ currentUser()?.firstName }} {{ currentUser()?.lastName }}
+          </p>
+          <p class="text-xs text-gray-500 capitalize">{{ currentUser()?.role }}</p>
+        </div>
+        <div class="flex h-9 w-9 items-center justify-center rounded-full bg-brand-100 text-brand-700 font-semibold">
+          {{ currentUser()?.firstName?.charAt(0) }}{{ currentUser()?.lastName?.charAt(0) }}
+        </div>
+        <button
+          type="button"
+          (click)="logout()"
+          class="flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium text-gray-500 hover:bg-gray-100 hover:text-red-600"
+        >
+          <app-icon name="logout" [size]="18" />
+          <span>Logout</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Page content -->
+    <main class="flex-1 overflow-y-auto p-6">
+      <router-outlet />
+    </main>
+  </div>
+</div>
